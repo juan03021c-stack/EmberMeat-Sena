@@ -186,11 +186,6 @@ export default function Carrito() {
       return
     }
 
-    if (formData.direccion.trim() !== formData.confirmarDireccion.trim()) {
-      setError('Las direcciones no coinciden')
-      return
-    }
-
     if (carrito.length === 0) {
       setError('El carrito está vacío')
       return

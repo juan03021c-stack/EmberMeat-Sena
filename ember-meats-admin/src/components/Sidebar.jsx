@@ -10,6 +10,7 @@ const navItems = [
   { path: '/ordenes', label: 'Órdenes', icon: 'bi-receipt', roles: ['administrador'] },
   { path: '/usuarios', label: 'Usuarios', icon: 'bi-people', roles: ['administrador'] },
   { path: '/ventas', label: 'Ventas', icon: 'bi-cash-coin', roles: ['administrador', 'vendedor'] },
+  { path: '/Catalogo', label: 'Ver catálogo', icon: 'bi-shop', roles: ['vendedor'] },
   { path: '/MisPedidos', label: 'Mis Pedidos', icon: 'bi-receipt', roles: ['administrador', 'repartidor'] },
 ]
 
@@ -106,18 +107,6 @@ export default function Sidebar() {
         )}
 
     
-        {/* Ver catálogo para vendedor */}
-        {rolUsuario === 'vendedor' && (
-          <NavLink
-            to='/Catalogo'
-            className='btn btn-outline-secondary btn-sm w-100 mb-2 d-flex align-items-center justify-content-center gap-1'
-            style={{ fontSize: 'var(--text-body-sm)' }}
-          >
-            <i className='bi bi-shop'></i>
-            <span>Ver catálogo</span>
-          </NavLink>
-        )}
-
         <button
           type='button'
           onClick={handleCerrarSesion}

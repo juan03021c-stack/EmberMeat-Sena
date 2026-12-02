@@ -172,18 +172,20 @@ try {
     /* --- Gestionar dirección en `direcciones_cliente` si la entrega es a domicilio ---*/
     $direccionId = null;
     if ($modalidadEntrega === 'domicilio' && !empty($direccion)) {
-        /* --- Verificar si ya tiene registrada esta dirección ---*/
-        $stmtDirCheck = $pdo->prepare(
-            "SELECT id FROM direcciones_cliente WHERE usuario_id = :usuario_id AND direccion = :direccion LIMIT 1"
+        /* --- Dirección principal actual del cliente ---*/
+        $stmtDirPrincipal = $pdo->prepare(
+            "SELECT id, direccion FROM direcciones_cliente WHERE usuario_id = :usuario_id AND es_principal = 1 AND activa = 1 LIMIT 1"
         );
-        $stmtDirCheck->execute([
-            ':usuario_id' => $clienteId,
-            ':direccion'  => $direccion
-        ]);
-        $dirExistente = $stmtDirCheck->fetch(PDO::FETCH_ASSOC);
+        $stmtDirPrincipal->execute([':usuario_id' => $clienteId]);
+        $dirPrincipal = $stmtDirPrincipal->fetch(PDO::FETCH_ASSOC);
 
-        if ($dirExistente) {
-            $direccionId = (int)$dirExistente['id'];
+        if ($dirPrincipal) {
+            $direccionId = (int)$dirPrincipal['id'];
+            /* --- Si la dirección escrita es distinta, sobrescribe la guardada ---*/
+            if ($dirPrincipal['direccion'] !== $direccion) {
+                $stmtDirUp = $pdo->prepare("UPDATE direcciones_cliente SET direccion = :direccion WHERE id = :id");
+                $stmtDirUp->execute([':direccion' => $direccion, ':id' => $direccionId]);
+            }
         } else {
             $stmtDirInsert = $pdo->prepare(
                 "INSERT INTO direcciones_cliente (usuario_id, direccion, ciudad, es_principal, activa)
