@@ -1684,6 +1684,25 @@ hr {
   margin-top: auto;
 }
 
+/* Móvil: la tarjeta crece con su contenido para que el botón no se corte (catálogo e inicio) */
+@media (max-width: 600px) {
+  .product-card {
+    height: auto;
+  }
+  .product-info h3 {
+    font-size: 1.1rem;
+    min-height: 0;
+    margin: 6px 0 10px;
+  }
+  .product-info p {
+    font-size: 0.9rem;
+  }
+  .product-bottom .btn-agregar {
+    font-size: 0.85rem;
+    padding: 0.5rem 0.75rem;
+  }
+}
+
 
 /* ============================================================================
    NUEVA VENTA MODAL — ESTILOS

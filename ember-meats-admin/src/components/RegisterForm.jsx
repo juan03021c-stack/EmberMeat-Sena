@@ -95,7 +95,6 @@ export default function RegisterForm({
                     nombre: nombre || prev.nombre,
                     email: email || prev.email,
                     telefono: telefono || prev.telefono,
-                    direccion: direccion || prev.direccion
                 }));
             }
 
@@ -384,28 +383,6 @@ export default function RegisterForm({
                                             placeholder="Dirección"
                                             value={form.direccion || ''}
                                             onChange={handleChange}
-                                            required
-                                        />
-                                    </div>
-
-                                    {/* Confirmar dirección */}
-                                    <div className="input-group mb-3">
-                                        <span className="input-group-text bg-white border-end-0">
-                                            <Home
-                                                size={18}
-                                                strokeWidth={1.8}
-                                                className="text-muted"
-                                            />
-                                        </span>
-
-                                        <input
-                                            type="text"
-                                            name="confirmarDireccion"
-                                            className="form-control border-start-0"
-                                            placeholder="Confirmar dirección"
-                                            value={form.confirmarDireccion || ''}
-                                            onChange={handleChange}
-                                            autoComplete="off"
                                             required
                                         />
                                     </div>
